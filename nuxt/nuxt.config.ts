@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
+import { cloudflare } from '@cloudflare/vite-plugin'
 
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000/'
 
@@ -7,33 +8,36 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['@/assets/css/main.css'],
+
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), cloudflare()],
   },
+
   modules: ['@nuxt/eslint', '@nuxt/icon', 'reka-ui/nuxt'],
-  nitro: {
-    preset: 'cloudflare_module',
-    cloudflare: {
-      deployConfig: true,
-      nodeCompat: true,
-      wrangler: {
-        name: 'slides',
-      },
+
+  // The Vite server builder has no Nitro server routes, so icons cannot be
+  // loaded from `/api/_nuxt_icon`. Bundle the icons the app uses into the client.
+  icon: {
+    clientBundle: {
+      scan: true,
+      icons: ['material-symbols:link', 'material-symbols:check'],
     },
   },
-  routeRules: {
-    '/slides/**': {
-      static: true,
-    },
+
+  server: {
+    builder: 'vite',
   },
+
   runtimeConfig: {
     public: {
       siteUrl: siteUrl,
     },
   },
+
   components: {
     dirs: ['~/components', '~/components/demo'],
   },
+
   app: {
     head: {
       title: 'slides.shade4827.net',
