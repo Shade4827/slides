@@ -1,0 +1,36 @@
+/* Increase slide body font size for better readability */
+:root {
+  font-size: 16px; /* base scale */
+}
+
+/* Main content (paragraphs, lists) */
+.slide .content,
+.slide p,
+.slide li {
+  font-size: 1.6rem; /* ~32px on typical screens */
+  line-height: 1.6;
+}
+
+/* Keep headings at default sizes to preserve original layout */
+/* (No explicit h1/h2 sizing so theme defaults remain) */
+
+@media (max-width: 700px) {
+  :root { font-size: 18px }
+  .slide .content, .slide p, .slide li { font-size: 1.25rem }
+}
+
+/* Use color (not background-clip + transparent fill) so UnoCSS
+   text-* utilities like text-red-500 work on heading spans. */
+.slidev-layout h1 {
+  color: #20b2aa;
+}
+
+/* Theme sets .slidev-layout.cover h1 { color: inherit }, which becomes
+   white in dark mode. Keep cover title the same teal as past slides. */
+.slidev-layout.cover .cover h1 {
+  color: #20b2aa;
+}
+
+li {
+  font-size: 20px;
+}
