@@ -73,7 +73,10 @@ defineProps<Props>()
 .corner.br::before { left: auto; right: 0; top: auto; bottom: 0; }
 .corner.br::after { left: auto; right: 0; top: auto; bottom: 0; }
 
-h1 { margin: 0; }
+.cover h1 {
+  margin: 0;
+  color: #20b2aa;
+}
 
 .title {
   display: flex;

@@ -19,13 +19,16 @@
   .slide .content, .slide p, .slide li { font-size: 1.25rem }
 }
 
-h1 {
-  background-color: #20b2aa;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -moz-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-text-fill-color: transparent;
+/* Use color (not background-clip + transparent fill) so UnoCSS
+   text-* utilities like text-red-500 work on heading spans. */
+.slidev-layout h1 {
+  color: #20b2aa;
+}
+
+/* Theme sets .slidev-layout.cover h1 { color: inherit }, which becomes
+   white in dark mode. Keep cover title the same teal as past slides. */
+.slidev-layout.cover .cover h1 {
+  color: #20b2aa;
 }
 
 li {
