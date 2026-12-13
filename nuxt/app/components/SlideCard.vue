@@ -17,7 +17,7 @@ const { slideCard } = defineProps<Props>()
           :src="slideCard.thumbnail"
           alt="Thumbnail"
           class="w-full h-full object-cover"
-        />
+        >
       </div>
     </NuxtLink>
     <div class="flex gap-2">

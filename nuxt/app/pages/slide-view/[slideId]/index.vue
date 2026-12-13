@@ -4,7 +4,9 @@ const config = useRuntimeConfig()
 
 const slideUrl = computed(() => {
   if (!route.params.slideId) return undefined
-  return `/slides/${route.params.slideId}?t=${Date.now()}/`
+  // Keep the trailing slash before the query so the static index.html is hit
+  // instead of Vite treating the path as a JS module.
+  return `/slides/${route.params.slideId}/?t=${Date.now()}`
 })
 
 const { data: slides, error } = await useSlides()

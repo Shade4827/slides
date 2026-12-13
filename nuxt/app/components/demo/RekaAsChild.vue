@@ -15,7 +15,7 @@
           src="/og-image.png"
           alt="モーダルを開くトリガーを設定したOG画像"
           class="w-64 cursor-pointer"
-        />
+        >
       </DialogTrigger>
 
       <DialogPortal>

@@ -15,7 +15,7 @@ defineProps<Props>()
 
     <div class="title">
       <h1 class="text-4xl font-bold text-center">{{ title }}</h1>
-      <h2 class="text-lg text-center text-gray-500 font-bold">かげろん @shade4827</h2>
+      <h2 class="text-lg text-center font-bold">かげろん @shade4827</h2>
     </div>
   </div>
 </template>
@@ -28,14 +28,14 @@ defineProps<Props>()
   align-items: center;
   justify-content: center;
   min-height: 480px;
-  background: linear-gradient(135deg, #f0f9f8 0%, #e6f7f5 40%, #d1f0ff 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #134e4a 40%, #0f172a 100%);
 }
 
 .corner {
   position: absolute;
   width: 48px;
   height: 48px;
-  color: #20b2aa;
+  color: #5eead4;
   pointer-events: none;
 }
 
@@ -73,7 +73,15 @@ defineProps<Props>()
 .corner.br::before { left: auto; right: 0; top: auto; bottom: 0; }
 .corner.br::after { left: auto; right: 0; top: auto; bottom: 0; }
 
-h1 { margin: 0; }
+.cover h1 {
+  margin: 0;
+  color: #f8fafc;
+}
+
+.cover h2 {
+  margin: 0;
+  color: #94a3b8;
+}
 
 .title {
   display: flex;

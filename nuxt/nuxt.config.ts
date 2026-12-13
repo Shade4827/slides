@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
 import { cloudflare } from '@cloudflare/vite-plugin'
+import { servePublicSlides } from './servePublicSlides'
 
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000/'
 
@@ -10,7 +11,7 @@ export default defineNuxtConfig({
   css: ['@/assets/css/main.css'],
 
   vite: {
-    plugins: [tailwindcss(), cloudflare()],
+    plugins: [servePublicSlides(), tailwindcss(), cloudflare()],
   },
 
   modules: ['@nuxt/eslint', '@nuxt/icon', 'reka-ui/nuxt'],
