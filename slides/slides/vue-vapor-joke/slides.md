@@ -10,6 +10,7 @@ transition: slide-left
 mdc: true
 duration: 35min
 routerMode: hash
+listed: false
 ---
 
 <Cover title="Vapor Mode(大嘘)を体験!" />

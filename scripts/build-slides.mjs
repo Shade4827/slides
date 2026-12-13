@@ -34,6 +34,13 @@ for (const dir of dirs) {
 
   const content = fs.readFileSync(slideMd, 'utf-8')
   const { data } = matter(content)
+
+  // listed: false のスライドはビルドのみ行い、一覧 (slides.json) には載せない
+  if (data.listed === false) {
+    console.log(`Skipping listing for slide: ${dir} (listed: false)`)
+    continue
+  }
+
   const title = data.title || dir
   const info = data.info || ''
   const date = data.date || ''
