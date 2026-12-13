@@ -23,12 +23,20 @@ html.dark {
   --h2-rule: rgba(45, 212, 191, 0.55);
 }
 
-.slide .content,
-.slide p,
-.slide li {
+.slidev-layout .content,
+.slidev-layout p,
+.slidev-layout li {
   font-size: 1.45rem;
   line-height: 1.5;
   color: var(--ink);
+}
+
+/* Markdown blockquotes wrap text in <p>; keep quote sizing/color */
+.slidev-layout blockquote p {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  font-weight: inherit;
 }
 
 /* # スライド見出し: 色 + サイズで主役 */
@@ -141,7 +149,7 @@ html.dark {
   font-weight: 700;
 }
 
-.lead {
+.slidev-layout .lead {
   font-size: 2.75rem;
   font-weight: 700;
   line-height: 1.35;
@@ -150,12 +158,12 @@ html.dark {
   margin: 0;
 }
 
-.lead + .lead,
+.slidev-layout .lead + .lead,
 .slidev-layout p + p {
   margin-top: 2.25rem;
 }
 
-.lead .key {
+.slidev-layout .lead .key {
   font-size: 1.05em;
 }
 
@@ -180,13 +188,13 @@ html.dark {
   color: var(--accent);
 }
 
-.cite {
+.slidev-layout .cite {
   margin-top: 0.35rem;
   font-size: 0.95rem;
   color: var(--muted);
 }
 
-.cite a {
+.slidev-layout .cite a {
   font-size: inherit;
   color: var(--link);
 }
@@ -200,7 +208,7 @@ html.dark {
   color: var(--link);
 }
 
-.takeaway {
+.slidev-layout .takeaway {
   margin-top: 0.85rem;
   padding: 0.65rem 0.85rem;
   border-left: 3px solid var(--accent);
@@ -212,7 +220,7 @@ html.dark {
   text-align: left;
 }
 
-.note {
+.slidev-layout .note {
   margin-top: 0.65rem;
   color: var(--muted);
   font-size: 1.15rem;
@@ -263,13 +271,13 @@ html.dark {
     font-size: 18px;
   }
 
-  .slide .content,
-  .slide p,
-  .slide li {
+  .slidev-layout .content,
+  .slidev-layout p,
+  .slidev-layout li {
     font-size: 1.25rem;
   }
 
-  .lead {
+  .slidev-layout .lead {
     font-size: 2rem;
   }
 
