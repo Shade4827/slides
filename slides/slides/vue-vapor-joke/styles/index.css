@@ -56,7 +56,7 @@ html.dark {
 
 /* Cover の著者名は補足見出しスタイルの対象外 */
 .slidev-layout .cover h2 {
-  color: var(--muted);
+  color: #94a3b8;
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.4;
@@ -253,9 +253,9 @@ html.dark {
   color: var(--muted) !important;
 }
 
-/* Theme sets .slidev-layout.cover h1 { color: inherit } in dark mode */
+/* 暗いカバー背景上はオフホワイトで可読性を確保 */
 .slidev-layout.cover .cover h1 {
-  color: var(--accent);
+  color: #f8fafc;
 }
 
 @media (max-width: 700px) {
