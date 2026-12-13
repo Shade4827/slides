@@ -163,8 +163,8 @@ transition: slide-left
 
 <div v-click>
   <p class="takeaway">
-  ビルド時点で違いが生まれる箇所が判別できるようになり、<span class="key">仮想 DOM をなくす</span>ことができる<br>
-  → <span class="key">3 の処理だけ</span>やれば良くなる
+  ビルド時点で違いが生まれる箇所が判別できるようになり、<br>
+  <span class="key">仮想 DOM をなくして 3 の処理だけ</span>やれば良くなる
   </p>
 
   <p class="note">※ canvas は Vue が動かしているわけではないため、描画速度に影響しない</p>
