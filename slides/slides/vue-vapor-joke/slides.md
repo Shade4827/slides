@@ -27,13 +27,9 @@ image: /images/icon.png
   - Vue.js / Nuxt, TypeScript
 - 北海道出身・在住
 - カードゲーム、コミュニティ活動
+  - フロントエンドカンファレンス北海道
+  - TechRAMEN Conference
 - https://www.shade4827.net
-
-<br>
-<br>
-
-### 最近のハイライト
-- カードが不正利用されたかもと思ったらAmazonの決済が遅延・分割してされていました
 
 ---
 transition: slide-left
