@@ -1,5 +1,6 @@
+/// <reference types="node" />
 import { createReadStream, existsSync, statSync } from 'node:fs'
-import type { IncomingMessage } from 'node:http'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import { extname, join, normalize, relative, resolve, sep } from 'node:path'
 
 const MIME_TYPES: Record<string, string> = {
@@ -26,7 +27,7 @@ type VitePlugin = {
       use: (
         handler: (
           req: IncomingMessage,
-          res: { statusCode: number; setHeader: (name: string, value: string) => void; end?: unknown },
+          res: ServerResponse,
           next: () => void,
         ) => void,
       ) => void
@@ -93,7 +94,7 @@ export function servePublicSlides(): VitePlugin {
         res.statusCode = 200
         res.setHeader('Content-Type', contentType)
         res.setHeader('Cache-Control', 'no-cache')
-        createReadStream(candidate).pipe(res as NodeJS.WritableStream)
+        createReadStream(candidate).pipe(res)
       })
     },
   }
