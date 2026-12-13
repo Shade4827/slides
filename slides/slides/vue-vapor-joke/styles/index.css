@@ -1,36 +1,283 @@
-/* Increase slide body font size for better readability */
 :root {
-  font-size: 16px; /* base scale */
+  --accent: #20b2aa;
+  --accent-deep: #0f766e;
+  --ink: #1f2937;
+  --ink-soft: #475569;
+  --muted: #64748b;
+  --quote-bg: rgba(32, 178, 170, 0.1);
+  --link: #0f766e;
+  --nest-line: rgba(32, 178, 170, 0.35);
+  --h2-rule: rgba(32, 178, 170, 0.55);
+  font-size: 16px;
 }
 
-/* Main content (paragraphs, lists) */
+html.dark {
+  --accent: #2dd4bf;
+  --accent-deep: #5eead4;
+  --ink: #e5e7eb;
+  --ink-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --quote-bg: rgba(45, 212, 191, 0.12);
+  --link: #5eead4;
+  --nest-line: rgba(45, 212, 191, 0.4);
+  --h2-rule: rgba(45, 212, 191, 0.55);
+}
+
 .slide .content,
 .slide p,
 .slide li {
-  font-size: 1.6rem; /* ~32px on typical screens */
-  line-height: 1.6;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--ink);
 }
 
-/* Keep headings at default sizes to preserve original layout */
-/* (No explicit h1/h2 sizing so theme defaults remain) */
+/* # スライド見出し: 色 + サイズで主役 */
+.slidev-layout h1 {
+  color: var(--accent);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 0.55rem;
+  letter-spacing: 0.01em;
+}
+
+/* ## 補足見出し: 本文色 + 左ボーダー + 小さめ字重で # と役割分け */
+.slidev-layout h2 {
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.2rem;
+  margin-bottom: 0.65rem;
+  padding: 0.1rem 0 0.1rem 0.75rem;
+  border-left: 3px solid var(--h2-rule);
+  letter-spacing: 0.01em;
+}
+
+/* Cover の著者名は補足見出しスタイルの対象外 */
+.slidev-layout .cover h2 {
+  color: var(--muted);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  letter-spacing: normal;
+}
+
+.slidev-layout h3 {
+  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  text-align: left;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+  padding-left: 1.25em;
+}
+
+.slidev-layout li {
+  font-size: 1.3rem;
+  margin: 0.2rem 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.slidev-layout li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ネスト: インデント + 左ライン + 箇条記号変更 + 字重を落とす */
+.slidev-layout ul ul,
+.slidev-layout ol ul,
+.slidev-layout ul ol {
+  margin: 0.2rem 0 0.35rem;
+  padding: 0.15rem 0 0.15rem 0.95rem;
+  margin-left: 0.1rem;
+  border-left: 2px solid var(--nest-line);
+  list-style-type: circle;
+}
+
+.slidev-layout ul ul ul {
+  list-style-type: square;
+  border-left-color: color-mix(in srgb, var(--nest-line) 70%, transparent);
+}
+
+.slidev-layout li li {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin: 0.14rem 0;
+  line-height: 1.4;
+}
+
+.slidev-layout li li li {
+  font-size: 1.05rem;
+}
+
+.slidev-layout li li::marker {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.slidev-layout li strong,
+.slidev-layout p strong,
+.slidev-layout h1 strong {
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+/* アクセント強調（UnoCSS の text-green-500 などは上書きしない） */
+.key,
+.text-accent {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.lead {
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.lead + .lead,
+.slidev-layout p + p {
+  margin-top: 2.25rem;
+}
+
+.lead .key {
+  font-size: 1.05em;
+}
+
+.slidev-layout blockquote {
+  margin: 0.75rem 0 0.4rem;
+  padding: 0.65rem 0.9rem;
+  border-left: 4px solid var(--accent);
+  background: var(--quote-bg);
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: left;
+  font-weight: 400;
+}
+
+.slidev-layout a {
+  color: var(--link);
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+}
+
+.slidev-layout a:hover {
+  color: var(--accent);
+}
+
+.cite {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.cite a {
+  font-size: inherit;
+  color: var(--link);
+}
+
+.repo-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--link);
+}
+
+.takeaway {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--quote-bg);
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.note {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.slidev-layout table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink);
+}
+
+.slidev-layout th,
+.slidev-layout td {
+  padding: 0.4rem 0.55rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+  vertical-align: top;
+}
+
+.slidev-layout th {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-width: 2px;
+  border-bottom-color: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+
+.slidev-layout tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* UnoCSS の固定グレーがダークで潰れるのを防ぐ */
+.slidev-layout .text-gray-500 {
+  color: var(--muted) !important;
+}
+
+/* Theme sets .slidev-layout.cover h1 { color: inherit } in dark mode */
+.slidev-layout.cover .cover h1 {
+  color: var(--accent);
+}
 
 @media (max-width: 700px) {
-  :root { font-size: 18px }
-  .slide .content, .slide p, .slide li { font-size: 1.25rem }
-}
+  :root {
+    font-size: 18px;
+  }
 
-/* Use color (not background-clip + transparent fill) so UnoCSS
-   text-* utilities like text-red-500 work on heading spans. */
-.slidev-layout h1 {
-  color: #20b2aa;
-}
+  .slide .content,
+  .slide p,
+  .slide li {
+    font-size: 1.15rem;
+  }
 
-/* Theme sets .slidev-layout.cover h1 { color: inherit }, which becomes
-   white in dark mode. Keep cover title the same teal as past slides. */
-.slidev-layout.cover .cover h1 {
-  color: #20b2aa;
-}
+  .lead {
+    font-size: 2rem;
+  }
 
-li {
-  font-size: 20px;
+  .slidev-layout h1 {
+    font-size: 1.85rem;
+  }
+
+  .slidev-layout h2 {
+    font-size: 1.15rem;
+  }
 }
