@@ -1,7 +1,7 @@
 ---
 theme: seriph
-title: Vapor Mode(大嘘)を体験!
-info: Vue 3.6から登場するVapor Mode、まさに「くる技術」ですよね。
+title: Vapor Modeを体験!
+info: Vue 3.6から登場するVapor Mode、2027年に「くる技術」ですよね。Vapor Mode の要点と嬉しさを紹介します。
 date: 2026-12-19
 class: text-center
 drawings:
@@ -13,7 +13,9 @@ routerMode: hash
 listed: false
 ---
 
-<Cover title="Vapor Mode(大嘘)を体験!" />
+<Cover>
+  くる技術!<br>Vapor Mode<s class="text-gray-500"> (大嘘) </s>を体験!
+</Cover>
 
 ---
 transition: slide-left
@@ -54,7 +56,7 @@ transition: slide-left
 
 - Vue.js 3.6.0-rc
   - alien-signals
-  - <span class="key">Vapor Mode</span>
+  - <span v-mark.underline="{ color: 'var(--accent)' }">Vapor Mode</span>
 - Nuxt 4.3~4.7
   - Nuxt 3 は EOL
   - Nuxt 5 いつ出るの(2026Q4予定だった)
@@ -108,7 +110,7 @@ transition: slide-left
 
 - Solid.js から着想を得ている
 - <span class="key">仮想 DOM を使わず</span>、テンプレートから DOM を直接操作するコードを生成する
-- Composition API だけで使える
+- Composition API でのみ使える
 - 「蒸気のように<span class="key">軽く、速く、柔軟に</span>」
 
 > Cuz we hope Vue Vapor can be lighter, faster, and more flexible. Just like steam… the inspiration for Vapor comes from Solid.js. We hope Vapor can become the Vue version of Solid.
@@ -121,6 +123,7 @@ transition: slide-left
 
 ---
 transition: slide-left
+clicks: 2
 ---
 
 # 何に差が出るのか
@@ -129,28 +132,49 @@ transition: slide-left
 https://github.com/Shade4827/vue-vapor-overlay
 </a>
 
-| 項目 | Vue 3.5 | Vapor Mode | 差 |
-| --- | ---: | ---: | --- |
-| JS 合計サイズ（gzip） | 30,559 B | <span class="key">28,919 B</span> | 約 1.6KB（約5%）小さい |
-| マウントから蒸気が描かれるまで（1枚） | 44.9ms | 45.6ms | 誤差の範囲 |
-| props の連続更新 1000回（1枚） | 23.3ms | <span class="key">15.2ms</span> | 約35%速い |
-| props の連続更新 1000回（50枚） | 442ms | <span class="key">301ms</span> | 約32%速い |
-| FPS（1枚） | 35.5 | 34.1 | 誤差の範囲 |
-| JS ヒープ（1枚、マウント後） | 1.85MB | 1.82MB | ほぼ同じ |
+<div class="benchmark">
+  <div class="benchmark-main">
+    <div class="benchmark-cell benchmark-head">項目</div>
+    <div class="benchmark-cell benchmark-head num">Vue 3.5</div>
+    <div class="benchmark-cell benchmark-head">Vapor Mode</div>
+    <div class="benchmark-cell">JS 合計サイズ（gzip）</div>
+    <div class="benchmark-cell num">30,559 B</div>
+    <div class="benchmark-cell num"><span :class="{ key: $clicks >= 1 }">28,919 B</span></div>
+    <div class="benchmark-cell">マウントから蒸気が描かれるまで（1枚）</div>
+    <div class="benchmark-cell num">44.9ms</div>
+    <div class="benchmark-cell num">45.6ms</div>
+    <div class="benchmark-cell">props の連続更新 1000回（1枚）</div>
+    <div class="benchmark-cell num">23.3ms</div>
+    <div class="benchmark-cell num"><span :class="{ key: $clicks >= 2 }">15.2ms</span></div>
+    <div class="benchmark-cell">props の連続更新 1000回（50枚）</div>
+    <div class="benchmark-cell num">442ms</div>
+    <div class="benchmark-cell num"><span :class="{ key: $clicks >= 2 }">301ms</span></div>
+    <div class="benchmark-cell">FPS（1枚）</div>
+    <div class="benchmark-cell num">35.5</div>
+    <div class="benchmark-cell num">34.1</div>
+    <div class="benchmark-cell benchmark-cell--last">JS ヒープ（1枚、マウント後）</div>
+    <div class="benchmark-cell benchmark-cell--last num">1.85MB</div>
+    <div class="benchmark-cell benchmark-cell--last num">1.82MB</div>
+  </div>
+  <div class="benchmark-notes">
+    <div class="benchmark-notes-head"></div>
+    <div class="benchmark-notes-row">
+      <span v-click="1" class="benchmark-note">← <span class="key">バンドルサイズ</span>が小さい!</span>
+    </div>
+    <div class="benchmark-notes-row"></div>
+    <div class="benchmark-notes-row benchmark-notes-row--span2">
+      <span v-click="2" class="benchmark-note">← <span class="key">props 更新</span>が早い!</span>
+    </div>
+    <div class="benchmark-notes-row"></div>
+    <div class="benchmark-notes-row"></div>
+  </div>
+</div>
 
 ---
 transition: slide-left
-layout: center
 ---
 
-<p class="lead"><span class="key">バンドルサイズ</span>が小さい!</p>
-<p class="lead"><span class="key">props 更新</span>が早い!</p>
-
----
-transition: slide-left
----
-
-# 仮想 DOM をなくすことでパフォーマンスが上がる
+# なぜ仮想 DOM をなくすとパフォーマンスが上がる?
 
 ## 仮想 DOM の役割: 画面のどこを書き換えるかを決める
 
@@ -164,7 +188,7 @@ transition: slide-left
   <span class="key">仮想 DOM をなくして 3 の処理だけ</span>やれば良くなる
   </p>
 
-  <p class="note">※ canvas は Vue が動かしているわけではないため、描画速度に影響しない</p>
+  <p class="note">※本来は描画速度も上がるが、canvas は Vue が動かしているわけではないため影響しなかった</p>
 </div>
 
 ---
@@ -194,4 +218,5 @@ layout: center
 ---
 
 <p class="lead">「くる技術」、</p>
-<p class="lead"><span class="key">Vapor Mode</span>（Vue.js 3.6）に期待!</p>
+<p class="lead key key-finale">Vapor Mode（Vue.js 3.6）</p>
+<p class="lead lead-end">に期待!</p>

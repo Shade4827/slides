@@ -167,6 +167,20 @@ html.dark {
   font-size: 1.05em;
 }
 
+.slidev-layout .lead.key-finale {
+  font-size: calc(2.75rem * 1.45);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.42em;
+}
+
+.slidev-layout .lead-end {
+  text-align: right !important;
+}
+
 .slidev-layout blockquote {
   margin: 0.75rem 0 0.4rem;
   padding: 0.65rem 0.9rem;
@@ -235,6 +249,65 @@ html.dark {
   font-size: 1.2rem;
   line-height: 1.4;
   text-align: left;
+  color: var(--ink);
+}
+
+.benchmark {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  grid-template-rows: repeat(7, auto);
+  column-gap: 1.25rem;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 0.35rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.benchmark-main {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: subgrid;
+  grid-row: 1 / -1;
+}
+
+.benchmark-notes {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / -1;
+  align-items: center;
+}
+
+.benchmark-cell {
+  padding: 0.35rem 0.45rem;
+  white-space: nowrap;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+.benchmark-cell.num {
+  text-align: right;
+}
+
+.benchmark-cell.benchmark-head {
+  font-weight: 700;
+  border-bottom-width: 2px;
+  border-bottom-color: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+
+.benchmark-cell--last {
+  border-bottom: 0;
+}
+
+.benchmark-notes-row--span2 {
+  grid-row: span 2;
+}
+
+.benchmark-note {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--ink);
 }
 

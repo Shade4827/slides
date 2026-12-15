@@ -1,6 +1,6 @@
 <script setup lang="ts">
 interface Props {
-  title: string
+  title?: string
 }
 
 defineProps<Props>()
@@ -14,7 +14,9 @@ defineProps<Props>()
     <span class="corner br" aria-hidden="true"></span>
 
     <div class="title">
-      <h1 class="text-4xl font-bold text-center">{{ title }}</h1>
+      <h1 class="text-4xl font-bold text-center">
+        <slot>{{ title }}</slot>
+      </h1>
       <h2 class="text-lg text-center font-bold">かげろん @shade4827</h2>
     </div>
   </div>
