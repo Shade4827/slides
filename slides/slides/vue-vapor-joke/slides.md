@@ -10,7 +10,6 @@ transition: slide-left
 mdc: true
 duration: 35min
 routerMode: hash
-listed: false
 ---
 
 <Cover>
@@ -59,7 +58,8 @@ transition: slide-left
   - <span v-mark.underline="{ color: 'var(--accent)' }">Vapor Mode</span>
 - Nuxt 4.3~4.7
   - Nuxt 3 は EOL
-  - Nuxt 5 いつ出るの(2026Q4予定だった)
+  - Nuxt 5 いつ出るの(2026Q4予定だった) → 昨日来た
+    - https://x.com/nuxt_js/status/2133577055258423497?a=YSQrQpPSXAWgB6TcCi0&s=20
 - Vite 8
 - Rolldown 1.0
 - Vite+ 1.0
