@@ -19,6 +19,8 @@ nuxt/public/slides.json # ビルドされたスライドの一覧
 
 ## 環境構築
 
+Node.js 26.15.1 と pnpm 12.31.0 を使う。バージョンは `mise.toml`、`.node-version`、各 `package.json` の `packageManager` に固定している。
+
 ```bash
 pnpm install
 pnpm --dir nuxt install
@@ -68,6 +70,8 @@ pnpm exec cf deploy --dry-run
 ### Workers Builds（ダッシュボード）
 
 Git 接続のビルド設定はリポジトリに無い。この PR をマージして `deploy` ブランチへ生成物が push される前に、Cloudflare ダッシュボードで Worker `slides` の **Settings > Build** を次のとおり変える。変えないと、既定の `npx wrangler deploy` が `cloudflare.config.ts` を読まずデプロイに失敗する。
+
+Workers Builds の Node.js は `nuxt/.node-version`（`26.15.1`）を読む。pnpm は `nuxt/package.json` とリポジトリ直下の `package.json` の `packageManager`（`pnpm@12.31.0`）を読む。ダッシュボードの Build variables に `NODE_VERSION` や `PNPM_VERSION` がある場合は、ファイルより環境変数が優先されることがあるので、`NODE_VERSION=26.15.1` に合わせるか、変数を外してファイルの値を使う。
 
 - Root directory: `nuxt`（`cloudflare.config.ts` があるディレクトリ。すでに `nuxt` ならそのままでよい）
 - Production branch: `deploy`（変更しない）
