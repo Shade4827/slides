@@ -73,6 +73,8 @@ Git 接続のビルド設定はリポジトリに無い。この PR をマージ
 
 Workers Builds の Node.js は `nuxt/.node-version`（`26.15.1`）を読む。pnpm は `nuxt/package.json` とリポジトリ直下の `package.json` の `packageManager`（`pnpm@12.31.0`）を読む。ダッシュボードの Build variables に `NODE_VERSION` や `PNPM_VERSION` がある場合は、ファイルより環境変数が優先されることがあるので、`NODE_VERSION=26.15.1` に合わせるか、変数を外してファイルの値を使う。
 
+Node.js 26 の公式配布物には Corepack が入っていない。Workers Builds は pnpm を Corepack 経由で動かすため、この PR をマージしたあとの最初のビルドログで `pnpm install` が成功し、`using pnpm v12.31.0` と出ることを確認する。`corepack: not found` や `pnpm: command not found` で依存関係のインストールが失敗した場合は、Build variables に `SKIP_DEPENDENCY_INSTALL=1` を追加し、Deploy command を `npm install -g pnpm@12.31.0 && pnpm install --frozen-lockfile && pnpm exec cf deploy` に変える。Preview command を使っている場合も、同じように pnpm を先に入れる。
+
 - Root directory: `nuxt`（`cloudflare.config.ts` があるディレクトリ。すでに `nuxt` ならそのままでよい）
 - Production branch: `deploy`（変更しない）
 - Build command: 空のままにする。`cf deploy` が `nuxt build` を実行する。ここにもビルドを書くと二度ビルドされる
